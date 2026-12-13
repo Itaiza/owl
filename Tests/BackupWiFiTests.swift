@@ -21,8 +21,8 @@ enum BackupWiFiTests {
         assert(!p.isOnline(status: nil, body: nil))
         assert(!p.isOnline(status: 200, body: nil))
 
-        let listing = "Preferred networks on en0:\n\tHome\n\tItai's iPhone\n\t  Spaced  \n\tHome\n"
-        assert(p.preferredNetworks(fromListing: listing) == ["Home", "Itai's iPhone", "  Spaced  "])
+        let listing = "Preferred networks on en0:\n\tHome\n\tMy iPhone\n\t  Spaced  \n\tHome\n"
+        assert(p.preferredNetworks(fromListing: listing) == ["Home", "My iPhone", "  Spaced  "])
         assert(p.preferredNetworks(fromListing: "en1 is not a Wi-Fi interface.\n").isEmpty)
         assert(p.preferredNetworks(fromListing: "").isEmpty)
 
